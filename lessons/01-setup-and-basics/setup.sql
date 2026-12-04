@@ -1,5 +1,5 @@
 -- Lesson 01 setup: creates the lesson01 schema (nothing else needed beyond AdventureWorks)
-USE AdventureWorks2022;
+USE AdventureWorks2025;
 GO
 
 IF SCHEMA_ID('lesson01') IS NOT NULL

@@ -27,7 +27,7 @@ public class E03Solutions : E03Checks
             .ToListAsync();
     // Why: grouping by a navigation property makes EF join SalesTerritory and GROUP BY its Name. Inside the
     // group, Select(...).Distinct().Count() becomes COUNT(DISTINCT CustomerID). The half-open date range
-    // (>= from, < to) is the pattern from T-SQL lesson 02; E06 shows why it beats OrderDate.Year == 2013.
+    // (>= from, < to) is the pattern from T-SQL lesson 02; E06 shows why it beats OrderDate.Year == 2024.
     // Tempting-but-wrong: loading the year's orders and grouping them in memory, which ships ~14,000 rows
     // to produce 10.
 

@@ -7,8 +7,8 @@ namespace EfCoreLessons.E03;
 //   dotnet test --filter E03Examples --logger "console;verbosity=detailed"
 public class E03Examples : LabTest
 {
-    static readonly DateTime From = new(2013, 1, 1);
-    static readonly DateTime To = new(2014, 1, 1);
+    static readonly DateTime From = new(2024, 1, 1);
+    static readonly DateTime To = new(2025, 1, 1);
 
     static void Print(object? value) => TestContext.Current.TestOutputHelper?.WriteLine($"{value}");
 

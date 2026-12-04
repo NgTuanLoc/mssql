@@ -45,7 +45,7 @@ Examples: `One_subtype_query_in_each_strategy`, `Base_type_query_in_each_strateg
 
 ### 3. JSON columns
 
-`ToJson()` stores a whole object or list in one column: `nvarchar(max)` on SQL Server 2022 (SQL Server 2025 and Azure SQL can use the native `json` type).
+`ToJson()` stores a whole object or list in one column: `nvarchar(max)` here. EF 10 switches to SQL Server 2025's native `json` type only when configured with `UseAzureSql` or a compatibility level of 170 or higher; this track sets neither, so the container being SQL Server 2025 doesn't change the column type.
 
 ```csharp
 model.Entity<Order>(o =>

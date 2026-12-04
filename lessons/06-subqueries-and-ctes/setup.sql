@@ -1,4 +1,4 @@
-USE AdventureWorks2022;
+USE AdventureWorks2025;
 GO
 
 IF SCHEMA_ID('lesson06') IS NOT NULL

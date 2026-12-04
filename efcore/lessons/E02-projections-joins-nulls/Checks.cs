@@ -13,7 +13,7 @@ public record ProductRating(int ProductId, int? Rating);
 // The checks for E02. E02Exercises (yours) and E02Solutions both inherit them.
 public abstract class E02Checks : LabTest
 {
-    static readonly DateTime LeapDay = new(2012, 2, 29);
+    static readonly DateTime LeapDay = new(2024, 2, 29);
 
     protected abstract Task<List<OrderWithNames>> Ex1(AdventureWorksContext db, DateTime orderDate);
     protected abstract Task<List<SalesPersonCountry>> Ex2(AdventureWorksContext db);
@@ -35,7 +35,7 @@ public abstract class E02Checks : LabTest
             JOIN Sales.Customer c ON c.CustomerID = h.CustomerID
             LEFT JOIN Person.Person p ON p.BusinessEntityID = c.PersonID
             LEFT JOIN Sales.SalesTerritory t ON t.TerritoryID = h.TerritoryID
-            WHERE h.OrderDate = '2012-02-29'
+            WHERE h.OrderDate = '2024-02-29'
             ORDER BY h.SalesOrderID
             """), result);
         Sql.AssertRoundTrips(1);
@@ -112,7 +112,7 @@ public abstract class E02Checks : LabTest
             LEFT JOIN Sales.Store s ON s.BusinessEntityID = c.StoreID
             LEFT JOIN Person.Person p ON p.BusinessEntityID = c.PersonID
             LEFT JOIN Person.Person sp ON sp.BusinessEntityID = h.SalesPersonID
-            WHERE h.OrderDate = '2012-02-29'
+            WHERE h.OrderDate = '2024-02-29'
             ORDER BY h.SalesOrderID
             """), result);
         Sql.AssertRoundTrips(1);

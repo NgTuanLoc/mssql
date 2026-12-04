@@ -99,7 +99,7 @@ public class E06Examples : LabTest
     [Fact]
     public async Task Year_is_not_SARGable()
     {
-        var year = 2013;
+        var year = 2024;
         var start = new DateTime(year, 1, 1);
         var end = start.AddYears(1);
         var byYear = Db.CurrencyRates.Where(r => r.CurrencyRateDate.Year == year).Select(r => r.CurrencyRateId);

@@ -14,8 +14,8 @@ public record SubcategoryTopPrice(int ProductSubcategoryId, int ProductId, decim
 // The checks for E03. E03Exercises (yours) and E03Solutions both inherit them.
 public abstract class E03Checks : LabTest
 {
-    static readonly DateTime From = new(2013, 1, 1);
-    static readonly DateTime To = new(2014, 1, 1);
+    static readonly DateTime From = new(2024, 1, 1);
+    static readonly DateTime To = new(2025, 1, 1);
 
     protected abstract Task<List<TerritorySales>> Ex1(AdventureWorksContext db, DateTime from, DateTime to);
     protected abstract Task<List<CustomerOrderMix>> Ex2(AdventureWorksContext db, int minOrders);
@@ -35,7 +35,7 @@ public abstract class E03Checks : LabTest
             SELECT t.Name AS Territory, COUNT(*) AS Orders, COUNT(DISTINCT h.CustomerID) AS Customers, SUM(h.TotalDue) AS Total
             FROM Sales.SalesOrderHeader h
             JOIN Sales.SalesTerritory t ON t.TerritoryID = h.TerritoryID
-            WHERE h.OrderDate >= '2013-01-01' AND h.OrderDate < '2014-01-01'
+            WHERE h.OrderDate >= '2024-01-01' AND h.OrderDate < '2025-01-01'
             GROUP BY t.Name
             ORDER BY Total DESC
             """), result);
@@ -109,7 +109,7 @@ public abstract class E03Checks : LabTest
                        ROW_NUMBER() OVER (PARTITION BY h.TerritoryID ORDER BY h.TotalDue DESC, h.SalesOrderID) AS rn
                 FROM Sales.SalesOrderHeader h
                 JOIN Sales.SalesTerritory t ON t.TerritoryID = h.TerritoryID
-                WHERE h.OrderDate >= '2013-01-01' AND h.OrderDate < '2014-01-01'
+                WHERE h.OrderDate >= '2024-01-01' AND h.OrderDate < '2025-01-01'
             ) ranked
             WHERE rn <= 3
             ORDER BY Territory, TotalDue DESC, SalesOrderId
@@ -141,7 +141,7 @@ public abstract class E03Checks : LabTest
             SELECT t.[Group] AS [Group], t.Name AS Territory, SUM(h.TotalDue) AS Total
             FROM Sales.SalesOrderHeader h
             JOIN Sales.SalesTerritory t ON t.TerritoryID = h.TerritoryID
-            WHERE h.OrderDate >= '2013-01-01' AND h.OrderDate < '2014-01-01'
+            WHERE h.OrderDate >= '2024-01-01' AND h.OrderDate < '2025-01-01'
             GROUP BY ROLLUP (t.[Group], t.Name)
             """);
         Assert.Equal( // any row order is fine

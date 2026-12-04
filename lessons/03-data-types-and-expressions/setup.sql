@@ -1,4 +1,4 @@
-USE AdventureWorks2022;
+USE AdventureWorks2025;
 GO
 
 IF SCHEMA_ID('lesson03') IS NOT NULL
@@ -43,8 +43,8 @@ CREATE TABLE lesson03.MixedDates (
 
 INSERT lesson03.MixedDates (RawValue)
 VALUES
-    ('2014-03-01'),   -- ISO (style 120)
-    ('03/15/2014'),   -- US slash (style 101)
+    ('2025-03-01'),   -- ISO (style 120)
+    ('03/15/2025'),   -- US slash (style 101)
     ('20140401'),     -- compact (style 112)
     ('not a date');   -- unparseable by any style
 

@@ -1,22 +1,27 @@
 # AdventureWorks Download Instructions
 
-The AdventureWorks2022 backup file is not included in this repository (it is ~200 MB and gitignored).
+The AdventureWorks2025 backup file is not included in this repository (it is ~50 MB and gitignored).
 
 ## Download
 
 1. Go to the Microsoft SQL Server Samples releases page:
    https://github.com/Microsoft/sql-server-samples/releases/tag/adventureworks
 
-2. Download **`AdventureWorks2022.bak`** (the full OLTP database, ~200 MB).
+2. Download **`AdventureWorks2025.bak`** (the full OLTP database, ~50 MB).
 
 ## Install
+
+> **Needs SQL Server 2025.** AdventureWorks2025.bak can't be restored on SQL Server 2022, which is why
+> `docker/docker-compose.yml` uses the `2025-latest` image. Coming from the older AdventureWorks2022 setup?
+> Recreate the container on a fresh volume (`docker compose -f docker/docker-compose.yml down -v`, then `up -d`)
+> and restore as below. `down -v` deletes the old databases.
 
 3. Place the downloaded file in the `backups/` directory at the root of this repo:
 
    ```
    mssql/
    └── backups/
-       └── AdventureWorks2022.bak   ← here
+       └── AdventureWorks2025.bak   ← here
    ```
 
 4. Run the restore script (container must already be running):
@@ -46,7 +51,7 @@ The AdventureWorks2022 backup file is not included in this repository (it is ~20
    Then in the sqlcmd prompt:
 
    ```sql
-   SELECT TOP 3 FirstName, LastName FROM AdventureWorks2022.Person.Person;
+   SELECT TOP 3 FirstName, LastName FROM AdventureWorks2025.Person.Person;
    GO
    ```
 
@@ -63,12 +68,12 @@ The AdventureWorks2022 backup file is not included in this repository (it is ~20
 
 **ADO.NET connection string:**
 ```
-Server=localhost,1433;Database=AdventureWorks2022;User Id=sa;Password=YourStr0ngP@ssword!;TrustServerCertificate=True;
+Server=localhost,1433;Database=AdventureWorks2025;User Id=sa;Password=YourStr0ngP@ssword!;TrustServerCertificate=True;
 ```
 
 **ODBC / DSN:**
 ```
-Driver={ODBC Driver 18 for SQL Server};Server=localhost,1433;Database=AdventureWorks2022;Uid=sa;Pwd=YourStr0ngP@ssword!;TrustServerCertificate=yes;
+Driver={ODBC Driver 18 for SQL Server};Server=localhost,1433;Database=AdventureWorks2025;Uid=sa;Pwd=YourStr0ngP@ssword!;TrustServerCertificate=yes;
 ```
 
 > `TrustServerCertificate=True` is required because the container uses a self-signed certificate.
@@ -95,7 +100,7 @@ This drops and re-restores AdventureWorks (including any lesson schemas you crea
 
 ## Database Schema
 
-AdventureWorks2022 models a fictional bicycle manufacturer ("Adventure Works Cycles").
+AdventureWorks2025 models a fictional bicycle manufacturer ("Adventure Works Cycles").
 Its ~70 tables are organized into **five schemas**, each owning one business area:
 
 | Schema | Business area | Key tables |

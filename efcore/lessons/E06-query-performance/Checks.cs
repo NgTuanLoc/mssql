@@ -70,10 +70,10 @@ public abstract class E06Checks : LabTest
     [Exercise]
     public async Task Ex4_SargableYear()
     {
-        var query = Ex4(Db, 2013);
+        var query = Ex4(Db, 2024);
 
         Assert.Equal(
-            (await Reference.Rows<int>($"SELECT COUNT(*) AS Value FROM Sales.CurrencyRate WHERE CurrencyRateDate >= '2013-01-01' AND CurrencyRateDate < '2014-01-01'")).Single(),
+            (await Reference.Rows<int>($"SELECT COUNT(*) AS Value FROM Sales.CurrencyRate WHERE CurrencyRateDate >= '2024-01-01' AND CurrencyRateDate < '2025-01-01'")).Single(),
             await query.CountAsync());
         Assert.DoesNotContain("DATEPART", Sql.All);
         var operators = await QueryPlan.OperatorsAsync(Db, query.Select(r => r.CurrencyRateId));

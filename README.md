@@ -1,6 +1,6 @@
 # MSSQL Self-Study
 
-A self-paced T-SQL curriculum using MSSQL 2022 Developer edition in Docker and the AdventureWorks sample database. Covers T-SQL fundamentals through query tuning and engine internals, ending in a complex-query capstone (18 lessons, ~30–50 hours).
+A self-paced T-SQL curriculum using MSSQL 2025 Developer edition in Docker and the AdventureWorks sample database. Covers T-SQL fundamentals through query tuning and engine internals, ending in a complex-query capstone (18 lessons, ~30–50 hours).
 
 ## Prerequisites
 
@@ -20,7 +20,7 @@ nano docker/.env
 # 2. Start the container
 docker compose -f docker/docker-compose.yml up -d
 
-# 3. Download AdventureWorks2022.bak — see data/adventureworks/README.md
+# 3. Download AdventureWorks2025.bak — see data/adventureworks/README.md
 # 4. Restore
 ./scripts/mac/restore-adventureworks.sh
 ```
@@ -34,7 +34,7 @@ notepad docker/.env
 # 2. Start the container
 docker compose -f docker/docker-compose.yml up -d
 
-# 3. Download AdventureWorks2022.bak — see data/adventureworks/README.md
+# 3. Download AdventureWorks2025.bak — see data/adventureworks/README.md
 # 4. Restore
 .\scripts\win\restore-adventureworks.ps1
 ```

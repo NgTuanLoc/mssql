@@ -7,13 +7,13 @@ namespace EfCoreLessons.Lab;
 public class LabDatabaseTests
 {
     [Theory]
-    [InlineData("AdventureWorks2022")]
+    [InlineData("AdventureWorks2025")]
     [InlineData("master")]
     [InlineData("EfLab")]
     [InlineData("EfLab_")]
     [InlineData("eflab_E10")]
     [InlineData("EfLab_E10\n")]
-    [InlineData("EfLab_E10]; DROP DATABASE [AdventureWorks2022")]
+    [InlineData("EfLab_E10]; DROP DATABASE [AdventureWorks2025")]
     public void Guard_refuses_anything_but_EfLab_names(string database)
         => Assert.Throws<InvalidOperationException>(() => LabDatabase.Guard(database));
 

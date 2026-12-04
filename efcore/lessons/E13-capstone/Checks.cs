@@ -6,7 +6,7 @@ namespace EfCoreLessons.E13;
 public record ProductTotal(string Name, decimal TotalSold);
 public record TerritoryRevenue(string Territory, decimal AvgMonthlyRevenue);
 public record TopCustomer(string Territory, int CustomerId, decimal LifetimeSpend);
-public record TerritoryOrders(string Territory, int Orders2012, int Orders2013, int Orders2014, int TotalOrders);
+public record TerritoryOrders(string Territory, int Orders2023, int Orders2024, int Orders2025, int TotalOrders);
 public record RecentOrder(int SalesPersonId, int? SalesOrderId, DateTime? OrderDate, decimal? TotalDue);
 public record VendorGrowth(DateTime OrderMonth, decimal MonthTotal, decimal? GrowthPct);
 public record VendorReportRow(DateTime OrderMonth, decimal MonthTotal, decimal? GrowthPct, string ProductName, decimal ProductTotal, decimal ContributionPct);
@@ -105,9 +105,9 @@ public abstract class E13Checks<TContext> : LabTest<TContext> where TContext : E
 
         Assert.Equal(await Reference.Rows<TerritoryOrders>($"""
             SELECT st.Name AS Territory,
-                   COUNT(CASE WHEN YEAR(soh.OrderDate) = 2012 THEN 1 END) AS Orders2012,
-                   COUNT(CASE WHEN YEAR(soh.OrderDate) = 2013 THEN 1 END) AS Orders2013,
-                   COUNT(CASE WHEN YEAR(soh.OrderDate) = 2014 THEN 1 END) AS Orders2014,
+                   COUNT(CASE WHEN YEAR(soh.OrderDate) = 2023 THEN 1 END) AS Orders2023,
+                   COUNT(CASE WHEN YEAR(soh.OrderDate) = 2024 THEN 1 END) AS Orders2024,
+                   COUNT(CASE WHEN YEAR(soh.OrderDate) = 2025 THEN 1 END) AS Orders2025,
                    COUNT(*) AS TotalOrders
             FROM Sales.SalesOrderHeader AS soh JOIN Sales.SalesTerritory AS st ON st.TerritoryID = soh.TerritoryID
             GROUP BY st.Name

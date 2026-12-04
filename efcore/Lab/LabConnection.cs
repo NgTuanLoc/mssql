@@ -6,7 +6,7 @@ namespace EfCoreLessons.Lab;
 // SA_PASSWORD environment variable, else from docker/.env (same source as scripts/).
 public static class LabConnection
 {
-    public const string AdventureWorks = "AdventureWorks2022";
+    public const string AdventureWorks = "AdventureWorks2025";
 
     static readonly Lazy<string> SaPassword = new(ReadSaPassword);
     static SqlException? unreachable;

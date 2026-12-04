@@ -46,7 +46,7 @@ public abstract class E05Checks : LabTest<E05Context>
     [Exercise]
     public async Task Ex2_RecentOrdersOnly()
     {
-        var since = new DateTime(2014, 1, 1);
+        var since = new DateTime(2025, 1, 1);
         var customer = await Ex2(Db, 11091, since);
 
         Sql.AssertRoundTrips(1);
@@ -78,7 +78,7 @@ public abstract class E05Checks : LabTest<E05Context>
     [Exercise]
     public async Task Ex4_SummariesInsteadOfGraphs()
     {
-        var result = await Ex4(Db, new DateTime(2012, 2, 29));
+        var result = await Ex4(Db, new DateTime(2024, 2, 29));
 
         Assert.Equal(await Reference.Rows<OrderSummary>($"""
             SELECT h.SalesOrderID AS SalesOrderId, c.AccountNumber,
@@ -86,7 +86,7 @@ public abstract class E05Checks : LabTest<E05Context>
                    h.TotalDue
             FROM Sales.SalesOrderHeader h
             JOIN Sales.Customer c ON c.CustomerID = h.CustomerID
-            WHERE h.OrderDate = '2012-02-29'
+            WHERE h.OrderDate = '2024-02-29'
             ORDER BY h.SalesOrderID
             """), result);
         Sql.AssertRoundTrips(1);
@@ -155,14 +155,14 @@ public abstract class E05Checks : LabTest<E05Context>
         var salesPerson = await Db.SalesPeople.SingleAsync(s => s.BusinessEntityId == 277);
         Sql.Reset();
 
-        var stores = await Ch3(Db, salesPerson, 2014);
+        var stores = await Ch3(Db, salesPerson, 2025);
 
         Sql.AssertRoundTrips(2);
         Assert.Equal(76, stores);
         Assert.False(Db.Entry(salesPerson).Collection(s => s.Stores).IsLoaded); // counted, not loaded
         Db.ChangeTracker.LazyLoadingEnabled = false; // a partly loaded collection is "not loaded": a lazy load would fetch all 473
         Assert.Equal(
-            await Reference.Rows<int>($"SELECT SalesOrderID AS Value FROM Sales.SalesOrderHeader WHERE SalesPersonID = 277 AND YEAR(OrderDate) = 2014 ORDER BY SalesOrderID"),
+            await Reference.Rows<int>($"SELECT SalesOrderID AS Value FROM Sales.SalesOrderHeader WHERE SalesPersonID = 277 AND YEAR(OrderDate) = 2025 ORDER BY SalesOrderID"),
             salesPerson.SalesOrderHeaders.Select(h => h.SalesOrderId).Order().ToList());
     }
 }

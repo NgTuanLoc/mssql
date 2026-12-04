@@ -4,7 +4,7 @@ using Microsoft.Data.SqlClient;
 namespace EfCoreLessons.Lab;
 
 // The code-first lessons' own databases. Every name must start with EfLab_: the guard is what keeps
-// a create, drop or migration from ever touching AdventureWorks2022 (or anything else) by mistake.
+// a create, drop or migration from ever touching AdventureWorks2025 (or anything else) by mistake.
 public static partial class LabDatabase
 {
     public const string Prefix = "EfLab_";
@@ -18,7 +18,7 @@ public static partial class LabDatabase
         if (!SafeName().IsMatch(database))
             throw new InvalidOperationException(
                 $"Refusing to create, drop or migrate database '{database}': lab databases must be named " +
-                $"{Prefix}<letters, digits or _>. AdventureWorks2022 is never touched this way.");
+                $"{Prefix}<letters, digits or _>. AdventureWorks2025 is never touched this way.");
         return database;
     }
 

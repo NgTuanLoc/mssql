@@ -63,8 +63,8 @@ public class E11Solutions : E11Checks
             order.ComplexProperty(o => o.Shipping, shipping => shipping.ToJson());
             order.ComplexCollection(o => o.Notes, notes => notes.ToJson());
         });
-    // Why: ToJson() serializes the value into one nvarchar(max) column (on SQL Server 2022; SQL Server
-    // 2025 and Azure SQL can use the native json type). Complex types are the EF 10 way to map JSON;
+    // Why: ToJson() serializes the value into one nvarchar(max) column (EF uses the native json type
+    // only with UseAzureSql or a compatibility level of 170+, which this track doesn't configure). Complex types are the EF 10 way to map JSON;
     // owned types with ToJson() also work, but carry entity semantics a value doesn't need.
 
     // Exercise 5 — Filter on a JSON value

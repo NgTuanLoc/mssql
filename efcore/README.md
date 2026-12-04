@@ -1,12 +1,12 @@
 # EF Core Practice Track
 
-A practice track for **EF Core 10** on the same Docker SQL Server and AdventureWorks2022 database as the T-SQL lessons. It's aimed at people who have used EF Core and want depth: predicting the SQL it generates, avoiding loading and performance traps, controlling change tracking and concurrency, and designing and migrating models.
+A practice track for **EF Core 10** on the same Docker SQL Server and AdventureWorks2025 database as the T-SQL lessons. It's aimed at people who have used EF Core and want depth: predicting the SQL it generates, avoiding loading and performance traps, controlling change tracking and concurrency, and designing and migrating models.
 
 Exercises are xUnit tests. Each one checks **how** your query ran (round trips, the shape of the generated SQL, change-tracker state), not just the rows it returned.
 
 ## Prerequisites
 
-- The `mssql-learn` container running, with AdventureWorks2022 restored (see the [root README](../README.md))
+- The `mssql-learn` container running, with AdventureWorks2025 restored (see the [root README](../README.md))
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). `global.json` pins 10.0.x, so an installed .NET 11 preview SDK is ignored here.
 - An editor with a test runner (Visual Studio, Rider, or VS Code with C# Dev Kit), or just the CLI
 
@@ -43,7 +43,7 @@ Every exercise check prints the SQL your code sent, so a failing round-trip chec
 
 ## How the database is used
 
-- **AdventureWorks2022 is never modified.** Each test runs on its own connection inside a transaction that is rolled back when the test ends (a commit is refused with an error), so writes, updates and deletes in exercises disappear afterwards. No setup scripts, and tests can run in any order.
+- **AdventureWorks2025 is never modified.** Each test runs on its own connection inside a transaction that is rolled back when the test ends (a commit is refused with an error), so writes, updates and deletes in exercises disappear afterwards. No setup scripts, and tests can run in any order.
 - **Some lessons open a second session** (E09: blocking, isolation levels) with its own connection and transaction, also rolled back. Every lab connection waits at most 3 seconds for a lock (`SET LOCK_TIMEOUT 3000`), so a test blocked by its own second session fails instead of hanging. E09's examples and solutions wait out a few of these timeouts on purpose.
 - **The code-first lessons (E10–E12) use their own `EfLab_<lesson>` databases**, created on first use. E10 and E11 create each test's tables inside a rolled-back transaction, so their databases stay empty; E12 drops and recreates `EfLab_E12` for every test because migrations commit. The harness refuses to create, drop or migrate any database whose name doesn't start with `EfLab_`, so AdventureWorks can't be dropped by accident. The `EfLab_*` databases are disposable: delete them whenever you like (`reset-db` doesn't touch them).
 - Tests run one at a time (`xunit.runner.json`), which keeps SQL capture and blocking demos predictable.
@@ -76,7 +76,7 @@ Design: [`docs/superpowers/specs/2026-10-10-efcore-track-design.md`](../docs/sup
 # macOS / Linux
 SA_PASSWORD=$(grep '^SA_PASSWORD=' ../docker/.env | cut -d= -f2- | tr -d '\r')
 dotnet ef dbcontext scaffold \
-  "Server=localhost,1433;Database=AdventureWorks2022;User Id=sa;Password=$SA_PASSWORD;TrustServerCertificate=True" \
+  "Server=localhost,1433;Database=AdventureWorks2025;User Id=sa;Password=$SA_PASSWORD;TrustServerCertificate=True" \
   Microsoft.EntityFrameworkCore.SqlServer \
   --output-dir Model --context AdventureWorksContext --no-onconfiguring --force \
   --schema Person --schema HumanResources --schema Production \
@@ -86,7 +86,7 @@ dotnet ef dbcontext scaffold \
 ```powershell
 # Windows
 $pw = (Select-String '^SA_PASSWORD=' ../docker/.env).Line.Split('=', 2)[1]
-dotnet ef dbcontext scaffold "Server=localhost,1433;Database=AdventureWorks2022;User Id=sa;Password=$pw;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer --output-dir Model --context AdventureWorksContext --no-onconfiguring --force --schema Person --schema HumanResources --schema Production --schema Purchasing --schema Sales --schema dbo
+dotnet ef dbcontext scaffold "Server=localhost,1433;Database=AdventureWorks2025;User Id=sa;Password=$pw;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer --output-dir Model --context AdventureWorksContext --no-onconfiguring --force --schema Person --schema HumanResources --schema Production --schema Purchasing --schema Sales --schema dbo
 ```
 
 `--no-onconfiguring` keeps the connection string out of the code, and the `--schema` list keeps the T-SQL lessons' `lessonNN` tables out of the model. E01 explains what the scaffolder skipped.

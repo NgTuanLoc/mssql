@@ -97,8 +97,8 @@ public class E13Solutions : E13Checks<E13SolutionContext>
     // cut is in SQL. The CustomerId tiebreak makes "the top 3" well defined when two spends are equal.
 
     // Exercise 4 — Orders per year, side by side
-    // One TerritoryOrders row per territory: its order counts for 2012, 2013 and 2014 plus its total
-    // across all years (2011 included), ordered by Territory. No PIVOT, no one-query-per-year.
+    // One TerritoryOrders row per territory: its order counts for 2023, 2024 and 2025 plus its total
+    // across all years (2022 included), ordered by Territory. No PIVOT, no one-query-per-year.
     // Rules: one round trip.
     protected override Task<List<TerritoryOrders>> Ex4(E13SolutionContext db)
         => db.SalesOrderHeaders
@@ -107,13 +107,13 @@ public class E13Solutions : E13Checks<E13SolutionContext>
             .Select(g => new
             {
                 Territory = g.Key,
-                Orders2012 = g.Count(h => h.OrderDate.Year == 2012),
-                Orders2013 = g.Count(h => h.OrderDate.Year == 2013),
-                Orders2014 = g.Count(h => h.OrderDate.Year == 2014),
+                Orders2023 = g.Count(h => h.OrderDate.Year == 2023),
+                Orders2024 = g.Count(h => h.OrderDate.Year == 2024),
+                Orders2025 = g.Count(h => h.OrderDate.Year == 2025),
                 TotalOrders = g.Count(),
             })
             .OrderBy(x => x.Territory)
-            .Select(x => new TerritoryOrders(x.Territory, x.Orders2012, x.Orders2013, x.Orders2014, x.TotalOrders))
+            .Select(x => new TerritoryOrders(x.Territory, x.Orders2023, x.Orders2024, x.Orders2025, x.TotalOrders))
             .ToListAsync();
     // Why: Count(predicate) inside a group becomes COUNT(CASE WHEN ... THEN 1 END), lesson 18's
     // conditional aggregation, so the orders are read once. Grouping by the navigation's Name is the join.

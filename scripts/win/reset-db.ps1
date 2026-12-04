@@ -1,9 +1,9 @@
 <#
 .SYNOPSIS
-    Drops AdventureWorks2022 (and all lesson schemas inside it) then re-restores
+    Drops AdventureWorks2025 (and all lesson schemas inside it) then re-restores
     from the backup. Use this to recover from any data corruption or mistakes.
 #>
-$envFile = Join-Path $PSScriptRoot "..\docker\.env"
+$envFile = Join-Path $PSScriptRoot "..\..\docker\.env"
 foreach ($line in Get-Content $envFile) {
     if ($line -match '^([^=#]+)=(.*)$') {
         [System.Environment]::SetEnvironmentVariable($Matches[1].Trim(), $Matches[2].Trim(), 'Process')
@@ -16,9 +16,9 @@ if (-not $password) {
     exit 1
 }
 
-Write-Host "Dropping AdventureWorks2022..." -ForegroundColor Yellow
+Write-Host "Dropping AdventureWorks2025..." -ForegroundColor Yellow
 
-$dropSql = "IF DB_ID('AdventureWorks2022') IS NOT NULL BEGIN ALTER DATABASE [AdventureWorks2022] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [AdventureWorks2022]; PRINT 'Database dropped.'; END ELSE PRINT 'Database did not exist, skipping drop.';"
+$dropSql = "IF DB_ID('AdventureWorks2025') IS NOT NULL BEGIN ALTER DATABASE [AdventureWorks2025] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [AdventureWorks2025]; PRINT 'Database dropped.'; END ELSE PRINT 'Database did not exist, skipping drop.';"
 
 $container = if (Get-Command podman -ErrorAction SilentlyContinue) { "podman" } else { "docker" }
 $dropSql | & $container exec -i mssql-learn /opt/mssql-tools18/bin/sqlcmd `
@@ -29,5 +29,5 @@ if ($LASTEXITCODE -ne 0) {
     exit 1
 }
 
-Write-Host "Re-restoring AdventureWorks2022..." -ForegroundColor Cyan
+Write-Host "Re-restoring AdventureWorks2025..." -ForegroundColor Cyan
 & "$PSScriptRoot\restore-adventureworks.ps1"

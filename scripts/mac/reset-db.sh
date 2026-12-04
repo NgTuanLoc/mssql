@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Drops AdventureWorks2022 (and all lesson schemas inside it) then re-restores
+# Drops AdventureWorks2025 (and all lesson schemas inside it) then re-restores
 # from the backup. Use this to recover from any data corruption or mistakes.
 set -euo pipefail
 
@@ -18,17 +18,17 @@ if [[ -z "$SA_PASSWORD" ]]; then
 fi
 
 CONTAINER=$(command -v podman &>/dev/null && echo podman || echo docker)
-echo "Dropping AdventureWorks2022..."
+echo "Dropping AdventureWorks2025..."
 
-echo "IF DB_ID('AdventureWorks2022') IS NOT NULL \
+echo "IF DB_ID('AdventureWorks2025') IS NOT NULL \
 BEGIN \
-  ALTER DATABASE [AdventureWorks2022] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; \
-  DROP DATABASE [AdventureWorks2022]; \
+  ALTER DATABASE [AdventureWorks2025] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; \
+  DROP DATABASE [AdventureWorks2025]; \
   PRINT 'Database dropped.'; \
 END \
 ELSE PRINT 'Database did not exist, skipping drop.';" \
 | "$CONTAINER" exec -i mssql-learn /opt/mssql-tools18/bin/sqlcmd \
     -S localhost -U sa -P "$SA_PASSWORD" -No
 
-echo "Re-restoring AdventureWorks2022..."
+echo "Re-restoring AdventureWorks2025..."
 bash "$SCRIPT_DIR/restore-adventureworks.sh"

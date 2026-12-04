@@ -43,8 +43,8 @@ public class E13Exercises : E13Checks<E13ExerciseContext>
         => throw new NotImplementedException();
 
     // Exercise 4 — Orders per year, side by side
-    // One TerritoryOrders row per territory: its order counts for 2012, 2013 and 2014 plus its total
-    // across all years (2011 included), ordered by Territory. No PIVOT, no one-query-per-year.
+    // One TerritoryOrders row per territory: its order counts for 2023, 2024 and 2025 plus its total
+    // across all years (2022 included), ordered by Territory. No PIVOT, no one-query-per-year.
     // Rules: one round trip.
     protected override Task<List<TerritoryOrders>> Ex4(E13ExerciseContext db)
         => throw new NotImplementedException();

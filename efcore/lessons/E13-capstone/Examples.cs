@@ -66,12 +66,12 @@ public class E13Examples : LabTest<E13ExampleContext>
         Assert.Equal(2, Occurrences(Sql.All, "GROUP BY [s"));
     }
 
-    // Concept 3: DefaultIfEmpty keeps left rows with no matches (OUTER APPLY's job). On 2014-06-30 only
+    // Concept 3: DefaultIfEmpty keeps left rows with no matches (OUTER APPLY's job). On 2025-06-29 only
     // some territories took orders; with DefaultIfEmpty every territory is still there.
     [Fact]
     public async Task DefaultIfEmpty_keeps_rows_without_matches()
     {
-        var day = new DateTime(2014, 6, 30);
+        var day = new DateTime(2025, 6, 29);
         var withOrders = await Db.SalesTerritories
             .SelectMany(t => t.SalesOrderHeaders.Where(h => h.OrderDate == day).OrderByDescending(h => h.SalesOrderId).Take(1))
             .CountAsync();

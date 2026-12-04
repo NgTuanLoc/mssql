@@ -1,4 +1,4 @@
-USE AdventureWorks2022;
+USE AdventureWorks2025;
 GO
 
 IF SCHEMA_ID('lesson13') IS NOT NULL
@@ -77,7 +77,7 @@ CREATE TABLE lesson13.SkewedOrders
 INSERT INTO lesson13.SkewedOrders (CustomerID, OrderDate, TotalDue)
 SELECT
     CASE WHEN rn <= 90000 THEN 1 ELSE 2 + (rn % 999) END      AS CustomerID,
-    DATEADD(DAY, rn % 365, '2013-01-01')                      AS OrderDate,
+    DATEADD(DAY, rn % 365, '2024-01-01')                      AS OrderDate,
     CAST((rn % 1000) + 10 AS MONEY)                           AS TotalDue
 FROM Nums
 ORDER BY rn;
